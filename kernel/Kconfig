@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config XIERUSU
+	tristate "XieruSU kernel policy core"
+	depends on ARM64
+	depends on MMU
+	help
+	  Build the XieruSU policy device used by the xierusd userspace daemon.
+	  This development component exposes a root-only, versioned ioctl API and
+	  stores UID allow/deny decisions. It does not alter process credentials in
+	  version 0.1.0-dev.
+
+config XIERUSU_DEBUG
+	bool "XieruSU debugfs diagnostics"
+	depends on XIERUSU
+	depends on DEBUG_FS
+	default n
+	help
+	  Enable a read-only debugfs status file and additional pr_debug messages.
+	  Keep this disabled in production kernels.

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+/system/bin/xierusd                    u:object_r:xierusd_exec:s0
+/dev/xierusu                           u:object_r:xierusu_device:s0
+/dev/socket/xierusu                    u:object_r:xierusu_socket:s0
+/data/adb/xierusu(/.*)?                u:object_r:xierusu_data_file:s0
+

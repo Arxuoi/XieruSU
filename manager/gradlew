@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# SPDX-License-Identifier: Apache-2.0
+# Thin bootstrap used because generated wrapper binaries are not committed.
+set -eu
+
+if [ -n "${GRADLE_HOME:-}" ] && [ -x "${GRADLE_HOME}/bin/gradle" ]; then
+    exec "${GRADLE_HOME}/bin/gradle" "$@"
+fi
+if command -v gradle >/dev/null 2>&1; then
+    exec gradle "$@"
+fi
+
+echo "Gradle 8.13 was not found. Install it or run: gradle wrapper --gradle-version 8.13" >&2
+exit 127
+

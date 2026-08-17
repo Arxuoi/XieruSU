@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# This line requires a matching, device-owned seinfo assignment for the
+# Manager signing certificate. Never map arbitrary untrusted applications to
+# this seinfo/domain.
+user=_app seinfo=xierusu name=dev.xierusu.manager domain=xierusu_manager type=xierusu_manager_data_file levelFrom=user

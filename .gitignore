@@ -1,0 +1,30 @@
+# Build outputs
+/out/
+/daemon/target/
+/manager/.gradle/
+/manager/**/build/
+/kernel/**/.tmp_versions/
+/kernel/**/*.o
+/kernel/**/*.ko
+/kernel/**/*.mod*
+/kernel/Module.symvers
+/kernel/modules.order
+
+# Android/local configuration
+/manager/local.properties
+*.jks
+*.keystore
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Runtime state and logs
+*.log
+*.pid
+*.sock
+/state/
+

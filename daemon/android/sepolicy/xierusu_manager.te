@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Integration template. Assign this domain only to the signed
+# dev.xierusu.manager package through device-specific seapp/mac_permissions.
+type xierusu_manager, domain;
+app_domain(xierusu_manager)
+
+type xierusu_manager_data_file, file_type, data_file_type, core_data_file_type;
+
+allow xierusu_manager xierusu_socket:sock_file write;
+allow xierusu_manager xierusd:unix_stream_socket connectto;
+allow xierusd xierusu_manager_data_file:dir search;
+allow xierusd xierusu_manager_data_file:file { getattr open read };

@@ -1,0 +1,10 @@
+{
+  "socket_path": "/dev/socket/xierusu",
+  "kernel_device": "/dev/xierusu",
+  "policy_path": "/data/adb/xierusu/policy.json",
+  "audit_log_path": "/data/adb/xierusu/audit.jsonl",
+  "manager_token_path": "/data/user/0/dev.xierusu.manager/files/ipc-token",
+  "manager_uid": 10234,
+  "allow_root_cli": true,
+  "max_requests_per_minute": 120
+}

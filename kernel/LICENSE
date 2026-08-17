@@ -1,0 +1,16 @@
+XieruSU kernel component license
+================================
+
+SPDX-License-Identifier: GPL-2.0-only
+
+The files in this directory are distributed under version 2 of the GNU General
+Public License only, except `include/uapi/xierusu.h`, which is distributed under
+`GPL-2.0-only WITH Linux-syscall-note` as declared in that file.
+
+The canonical GPL-2.0 text is available from the GNU project:
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+
+The SPDX license pages are:
+https://spdx.org/licenses/GPL-2.0-only.html
+https://spdx.org/licenses/Linux-syscall-note.html
+

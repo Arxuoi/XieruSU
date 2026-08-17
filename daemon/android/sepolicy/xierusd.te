@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+type xierusd, domain;
+type xierusd_exec, exec_type, file_type, system_file_type;
+init_daemon_domain(xierusd)
+
+type xierusu_socket, file_type;
+type xierusu_device, dev_type;
+type xierusu_data_file, file_type, data_file_type, core_data_file_type;
+
+allow xierusd xierusu_device:chr_file rw_file_perms;
+allow xierusd xierusu_socket:sock_file create_file_perms;
+allow xierusd xierusu_data_file:dir create_dir_perms;
+allow xierusd xierusu_data_file:file create_file_perms;
+allow xierusd self:unix_stream_socket { accept bind create listen read write };
+
+# The companion xierusu_manager.te and seapp_contexts.example files show the
+# dedicated app-domain boundary. Do not grant this socket to untrusted_app.

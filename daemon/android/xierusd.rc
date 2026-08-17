@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+
+service xierusd /system/bin/xierusd --config /data/adb/xierusu/config.json serve
+    class core
+    user root
+    group root system
+    capabilities SYS_ADMIN DAC_OVERRIDE CHOWN
+    seclabel u:r:xierusd:s0
+    disabled
+
+on property:sys.boot_completed=1
+    start xierusd
+
