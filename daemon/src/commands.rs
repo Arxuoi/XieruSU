@@ -4,12 +4,12 @@ use std::sync::Mutex;
 
 use serde_json::{Value, json};
 
+use crate::VERSION;
 use crate::config::{DaemonConfig, validate_managed_uid};
 use crate::kernel::{KernelInterface, KernelStatus};
 use crate::logging::{AuditEvent, AuditLogger};
 use crate::policy::{PolicyDecision, PolicyStore};
 use crate::protocol::{IpcRequest, IpcResponse, code};
-use crate::VERSION;
 
 pub struct AppState {
     pub config: DaemonConfig,

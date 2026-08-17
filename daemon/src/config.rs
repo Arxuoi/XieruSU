@@ -30,9 +30,7 @@ impl Default for DaemonConfig {
             kernel_device: PathBuf::from("/dev/xierusu"),
             policy_path: PathBuf::from("/data/adb/xierusu/policy.json"),
             audit_log_path: PathBuf::from("/data/adb/xierusu/audit.jsonl"),
-            manager_token_path: PathBuf::from(
-                "/data/user/0/dev.xierusu.manager/files/ipc-token",
-            ),
+            manager_token_path: PathBuf::from("/data/user/0/dev.xierusu.manager/files/ipc-token"),
             manager_uid: None,
             allow_root_cli: true,
             max_requests_per_minute: 120,
@@ -93,8 +91,7 @@ pub fn write_private_json<T: Serialize>(path: &Path, value: &T) -> Result<()> {
         .parent()
         .with_context(|| format!("path has no parent: {}", path.display()))?;
     let parent_existed = parent.exists();
-    fs::create_dir_all(parent)
-        .with_context(|| format!("failed to create {}", parent.display()))?;
+    fs::create_dir_all(parent).with_context(|| format!("failed to create {}", parent.display()))?;
     if !parent_existed {
         fs::set_permissions(parent, fs::Permissions::from_mode(0o700))
             .with_context(|| format!("failed to secure {}", parent.display()))?;

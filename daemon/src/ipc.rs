@@ -9,8 +9,8 @@ use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::{FileTypeExt, MetadataExt, PermissionsExt};
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::Path;
-use std::sync::{Arc, Mutex};
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use anyhow::{Context, Result, bail};
@@ -286,8 +286,12 @@ fn prepare_socket(config: &DaemonConfig) -> Result<()> {
             config.socket_path.display()
         );
     }
-    fs::remove_file(&config.socket_path)
-        .with_context(|| format!("failed to remove stale socket {}", config.socket_path.display()))
+    fs::remove_file(&config.socket_path).with_context(|| {
+        format!(
+            "failed to remove stale socket {}",
+            config.socket_path.display()
+        )
+    })
 }
 
 #[allow(unsafe_code)]
@@ -297,12 +301,14 @@ fn secure_socket(config: &DaemonConfig) -> Result<()> {
     } else {
         0o600
     };
-    fs::set_permissions(&config.socket_path, fs::Permissions::from_mode(mode)).with_context(|| {
-        format!(
-            "failed to set permissions on {}",
-            config.socket_path.display()
-        )
-    })?;
+    fs::set_permissions(&config.socket_path, fs::Permissions::from_mode(mode)).with_context(
+        || {
+            format!(
+                "failed to set permissions on {}",
+                config.socket_path.display()
+            )
+        },
+    )?;
 
     if let Some(manager_uid) = config.manager_uid {
         let path = CString::new(config.socket_path.as_os_str().as_bytes())
@@ -312,7 +318,10 @@ fn secure_socket(config: &DaemonConfig) -> Result<()> {
         let result = unsafe { libc::chown(path.as_ptr(), 0, manager_uid) };
         if result != 0 {
             return Err(anyhow::Error::from(std::io::Error::last_os_error())).with_context(|| {
-                format!("failed to assign Manager group to {}", config.socket_path.display())
+                format!(
+                    "failed to assign Manager group to {}",
+                    config.socket_path.display()
+                )
             });
         }
     }

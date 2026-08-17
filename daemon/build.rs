@@ -9,6 +9,8 @@ fn main() {
     }
 
     println!("cargo:rerun-if-changed={}", header.display());
-    println!("cargo:rustc-env=XIERUSU_BUILD_VERSION={}", env!("CARGO_PKG_VERSION"));
+    println!(
+        "cargo:rustc-env=XIERUSU_BUILD_VERSION={}",
+        env!("CARGO_PKG_VERSION")
+    );
 }
-

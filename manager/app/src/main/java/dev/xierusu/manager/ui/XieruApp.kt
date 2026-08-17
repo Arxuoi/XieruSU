@@ -6,7 +6,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.ReceiptLong
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -26,7 +26,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.findStartDestination
 import dev.xierusu.manager.ui.screens.HomeScreen
 import dev.xierusu.manager.ui.screens.LogsScreen
 import dev.xierusu.manager.ui.screens.ModulesScreen
@@ -44,7 +43,7 @@ private val destinations = listOf(
     Destination("home", "Home", Icons.Default.Home),
     Destination("superuser", "Superuser", Icons.Default.Apps),
     Destination("modules", "Modules", Icons.Default.Extension),
-    Destination("logs", "Logs", Icons.Default.ReceiptLong),
+    Destination("logs", "Logs", Icons.AutoMirrored.Filled.ReceiptLong),
     Destination("settings", "Settings", Icons.Default.Settings),
 )
 
@@ -74,7 +73,7 @@ fun XieruApp(viewModel: ManagerViewModel) {
                         } == true,
                         onClick = {
                             navController.navigate(destination.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
+                                popUpTo(navController.graph.startDestinationId) {
                                     saveState = true
                                 }
                                 launchSingleTop = true

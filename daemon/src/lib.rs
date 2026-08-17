@@ -9,4 +9,3 @@ pub mod policy;
 pub mod protocol;
 
 pub const VERSION: &str = env!("XIERUSU_BUILD_VERSION");
-
