@@ -111,8 +111,8 @@ pub fn parse_request(line: &[u8]) -> Result<IpcRequest, ProtocolError> {
     if line.len() > MAX_REQUEST_BYTES {
         return Err(ProtocolError::TooLarge);
     }
-    let request: IpcRequest =
-        serde_json::from_slice(line).map_err(|error| ProtocolError::Malformed(error.to_string()))?;
+    let request: IpcRequest = serde_json::from_slice(line)
+        .map_err(|error| ProtocolError::Malformed(error.to_string()))?;
     request.validate_shape()?;
     Ok(request)
 }
@@ -142,4 +142,3 @@ mod tests {
         assert_eq!(parse_request(&input), Err(ProtocolError::TooLarge));
     }
 }
-

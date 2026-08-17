@@ -31,6 +31,6 @@ strip = "symbols"
 unsafe_code = "warn"
 
 [lints.clippy]
-all = "warn"
+all = { level = "warn", priority = -1 }
 unwrap_used = "deny"
 expect_used = "deny"

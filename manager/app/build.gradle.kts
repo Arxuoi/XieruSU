@@ -49,7 +49,12 @@ android {
         abortOnError = true
         checkReleaseBuilds = true
         warningsAsErrors = true
-        disable += "UnusedMaterial3ScaffoldPaddingParameter"
+        disable += setOf(
+            "AndroidGradlePluginVersion",
+            "GradleDependency",
+            "NewerVersionAvailable",
+            "UnusedMaterial3ScaffoldPaddingParameter",
+        )
     }
 
     packaging {

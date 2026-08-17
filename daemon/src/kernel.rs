@@ -78,6 +78,9 @@ const fn ioctl_exchange_number() -> libc::c_ulong {
         | ((size_of::<KernelExchange>() as u32) << IOC_SIZE_SHIFT)) as libc::c_ulong
 }
 
+#[cfg(target_os = "android")]
+const XIERUSU_IOC_EXCHANGE: libc::c_int = ioctl_exchange_number() as libc::c_int;
+#[cfg(not(target_os = "android"))]
 const XIERUSU_IOC_EXCHANGE: libc::c_ulong = ioctl_exchange_number();
 static NONCE_COUNTER: AtomicU64 = AtomicU64::new(1);
 
@@ -300,7 +303,10 @@ impl KernelInterface for MockKernel {
 }
 
 fn decode_version(bytes: &[u8; 24]) -> Result<String, KernelError> {
-    let length = bytes.iter().position(|byte| *byte == 0).unwrap_or(bytes.len());
+    let length = bytes
+        .iter()
+        .position(|byte| *byte == 0)
+        .unwrap_or(bytes.len());
     std::str::from_utf8(&bytes[..length])
         .map(str::to_owned)
         .map_err(|_| KernelError::InvalidVersion)

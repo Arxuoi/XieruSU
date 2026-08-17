@@ -75,7 +75,8 @@ impl AuditLogger {
         file.set_permissions(fs::Permissions::from_mode(0o600))
             .context("failed to secure audit log permissions")?;
         serde_json::to_writer(&mut file, event).context("failed to serialize audit event")?;
-        file.write_all(b"\n").context("failed to append audit event")?;
+        file.write_all(b"\n")
+            .context("failed to append audit event")?;
         file.sync_data().context("failed to sync audit event")?;
         Ok(())
     }
@@ -144,8 +145,7 @@ fn ensure_parent(path: &Path) -> Result<()> {
     let parent = path
         .parent()
         .with_context(|| format!("path has no parent: {}", path.display()))?;
-    fs::create_dir_all(parent)
-        .with_context(|| format!("failed to create {}", parent.display()))?;
+    fs::create_dir_all(parent).with_context(|| format!("failed to create {}", parent.display()))?;
     Ok(())
 }
 

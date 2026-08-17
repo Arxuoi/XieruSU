@@ -76,14 +76,12 @@ fn serve(config_path: PathBuf, socket_override: Option<PathBuf>, mock_kernel: bo
         tracing::warn!("using host-only mock kernel backend");
         Box::new(MockKernel::default())
     } else {
-        Box::new(
-            RealKernel::connect(&config.kernel_device).with_context(|| {
-                format!(
-                    "failed to connect to kernel component {}",
-                    config.kernel_device.display()
-                )
-            })?,
-        )
+        Box::new(RealKernel::connect(&config.kernel_device).with_context(|| {
+            format!(
+                "failed to connect to kernel component {}",
+                config.kernel_device.display()
+            )
+        })?)
     };
     let policies = PolicyStore::load(config.policy_path.clone())?;
     let audit = AuditLogger::new(config.audit_log_path.clone());
@@ -131,4 +129,3 @@ fn read_optional_token(path: &std::path::Path) -> String {
         .map(|value| value.trim().to_owned())
         .unwrap_or_default()
 }
-

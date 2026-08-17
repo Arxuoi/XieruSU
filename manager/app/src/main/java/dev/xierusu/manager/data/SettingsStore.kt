@@ -3,6 +3,7 @@
 package dev.xierusu.manager.data
 
 import android.content.Context
+import androidx.core.content.edit
 import dev.xierusu.manager.model.ManagerSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,12 +18,12 @@ class SettingsStore(context: Context) {
     @Synchronized
     fun update(transform: (ManagerSettings) -> ManagerSettings) {
         val updated = transform(mutableSettings.value)
-        preferences.edit()
-            .putBoolean(KEY_DEBUG_LOGGING, updated.debugLogging)
-            .putBoolean(KEY_SHOW_SYSTEM_APPS, updated.showSystemApps)
-            .putBoolean(KEY_SAFE_MODE, updated.safeMode)
-            .putBoolean(KEY_START_DAEMON, updated.startDaemonAutomatically)
-            .apply()
+        preferences.edit {
+            putBoolean(KEY_DEBUG_LOGGING, updated.debugLogging)
+            putBoolean(KEY_SHOW_SYSTEM_APPS, updated.showSystemApps)
+            putBoolean(KEY_SAFE_MODE, updated.safeMode)
+            putBoolean(KEY_START_DAEMON, updated.startDaemonAutomatically)
+        }
         mutableSettings.value = updated
     }
 
@@ -40,4 +41,3 @@ class SettingsStore(context: Context) {
         const val KEY_START_DAEMON = "start_daemon"
     }
 }
-
